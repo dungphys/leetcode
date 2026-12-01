@@ -1,6 +1,8 @@
 {
     "compilerOptions": {
         "target": "es2020",
+        "module": "commonjs",
+        "moduleDetection": "force",
         "strict": true,
     },
     "include": ["**/*.ts"]
