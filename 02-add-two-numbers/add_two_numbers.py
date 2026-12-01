@@ -4,7 +4,7 @@ class ListNode:
         self.next = next
 
 class Solution:
-    def add_two_numbers(self, l1: ListNode, l2: ListNode) -> ListNode:
+    def add_two_numbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
         res = None
         n1, n2 = l1, l2
         miss = 0
