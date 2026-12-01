@@ -5,6 +5,19 @@
     You may assume that each input would have exactly one solution, and you may not use the same element twice.
 */
 class Solution {
+    /**/
+    twoSum(nums, target) {
+        let map = new Map();
+        for (let i = 0; i < nums.length; i++) {
+            if (map.has(target - nums[i])) {
+                console.log(i, map.get(target - nums[i]));
+                return [map.get(target - nums[i]), i];
+            }
+            map.set(nums[i], i);
+        }
+        return [];
+    }
+    /**/
     twoSumBruteForce(nums, target) {
         for (let i = 0; i < nums.length - 1; i++) {
             for (let j = i + 1; j < nums.length; j++) {
@@ -15,21 +28,31 @@ class Solution {
         }
         return [];
     }
-    /**/
-    twoSum(nums, target) {
-        let map = new Map();
-        for (let i = 0; i < nums.length; i++) {
-            map.set(nums[i], i);
-        }
-        let idex = [];
-        for (let i = 0; i < nums.length; i++) {
-            if (map.has(target - nums[i])) {
-                idex.push(i);
-            }
-        }
-        return idex;
+}
+const tests = [
+    // name, nums, target, expected
+    ["basic", [2, 7, 11, 15], 9, [0, 1]],
+    ["not the first element", [3, 2, 4], 6, [1, 2]],
+    ["duplicate values", [3, 3], 6, [0, 1]],
+    ["all negative", [-1, -2, -3, -4, -5], -8, [2, 4]],
+    ["mixed signs", [-3, 4, 3, 90], 0, [0, 2]],
+    ["zeros", [0, 4, 3, 0], 0, [0, 3]],
+    ["pair at the end", [10, 1, 5, 20, 7], 27, [3, 4]],
+    ["large values", [1e9, -1e9, 5, 7], 0, [0, 1]],
+    ["large input", Array.from({ length: 10000 }, (_, i) => i), 19997, [9998, 9999]],
+];
+let passed = 0;
+const solution = new Solution();
+for (const [name, nums, target, expected] of tests) {
+    const result = solution.twoSum(nums, target);
+    // sort a copy so that index order doesn't matter
+    const ok = JSON.stringify([...result].sort((a, b) => a - b)) === JSON.stringify(expected);
+    if (ok) {
+        passed++;
+        console.log(`PASS  ${name}`);
+    }
+    else {
+        console.log(`FAIL  ${name}: expected [${expected}], got [${result}]`);
     }
 }
-let solution = new Solution();
-console.log(solution.twoSum([2, 7, 11, 15], 9)); // Output: [0,1]
-console.log(solution.twoSumBruteForce([2, 7, 11, 15], 9)); // Output: [0,1]
+console.log(`\n${passed}/${tests.length} passed`);
